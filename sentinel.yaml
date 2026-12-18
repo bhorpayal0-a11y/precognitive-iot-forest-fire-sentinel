@@ -1,0 +1,15 @@
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+  topic: "forest-sentinel/nodes/+/telemetry"
+  client_id: "forest-sentinel-gateway"
+  keepalive: 60
+
+thresholds:
+  temperature_c: 45.0
+  humidity_percent: 30.0
+  mq2_adc: 600
+
+gateway:
+  data_file: "data/telemetry.jsonl"
+  log_level: "INFO"

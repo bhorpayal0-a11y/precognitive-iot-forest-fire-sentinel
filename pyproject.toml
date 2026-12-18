@@ -1,0 +1,9 @@
+[project]
+name = "precognitive-iot-forest-fire-sentinel"
+version = "0.1.0"
+description = "IoT environmental monitoring prototype for forest-fire risk indication"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

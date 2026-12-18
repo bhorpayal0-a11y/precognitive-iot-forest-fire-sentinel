@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph NODE[Wireless sensor node]
+      DHT[DHT11 temperature / humidity]
+      MQ[MQ-2 smoke / gas indicator]
+      MCU[Arduino MKR WiFi 1010]
+      DHT --> MCU
+      MQ --> MCU
+    end
+    MCU -->|Wi-Fi / MQTT JSON telemetry| BROKER[MQTT broker]
+    BROKER --> PI[Raspberry Pi Zero 2W gateway]
+    PI --> VALIDATE[Payload validation]
+    VALIDATE --> RISK[Threshold risk classification]
+    RISK --> LOG[JSONL data logger]
